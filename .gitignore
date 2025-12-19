@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.pyc
+
+# Scripts
+generate_images.py
+create_logo.py
+generate-images.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
