@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Restaurant Menu</title>
+    <link rel="stylesheet" href="admin.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1>🔧 Admin Panel</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn-back">← Back to Website</a>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="admin-nav">
+            <button class="nav-tab active" data-tab="restaurant">Restaurant Info</button>
+            <button class="nav-tab" data-tab="categories">Categories</button>
+            <button class="nav-tab" data-tab="items">Menu Items</button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <main class="admin-content">
+            
+            <!-- Restaurant Info Tab -->
+            <section id="restaurant-tab" class="tab-content active">
+                <h2>Restaurant Information</h2>
+                <form id="restaurantForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="restaurantName">Restaurant Name</label>
+                        <input type="text" id="restaurantName" name="restaurantName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="restaurantLogo">Logo URL</label>
+                        <input type="text" id="restaurantLogo" name="restaurantLogo" placeholder="logo.png">
+                        <small>Upload logo to the project folder and enter filename</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="welcomeMessage">Welcome Message</label>
+                        <input type="text" id="welcomeMessage" name="welcomeMessage" value="What would you like to order?">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Save Restaurant Info</button>
+                </form>
+            </section>
+
+            <!-- Categories Tab -->
+            <section id="categories-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Menu Categories</h2>
+                    <button class="btn-primary" id="addCategoryBtn">+ Add Category</button>
+                </div>
+
+                <!-- Add/Edit Category Form -->
+                <div id="categoryFormContainer" class="form-container" style="display: none;">
+                    <h3 id="categoryFormTitle">Add New Category</h3>
+                    <form id="categoryForm" class="admin-form">
+                        <input type="hidden" id="categoryId" name="categoryId">
+                        
+                        <div class="form-group">
+                            <label for="categoryKey">Category ID (unique)</label>
+                            <input type="text" id="categoryKey" name="categoryKey" required placeholder="e.g., appetizers">
+                            <small>Used internally, lowercase, no spaces</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="categoryName">Category Name</label>
+                            <input type="text" id="categoryName" name="categoryName" required placeholder="e.g., Appetizers">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="categoryDescription">Description</label>
+                            <input type="text" id="categoryDescription" name="categoryDescription" placeholder="e.g., Start your meal right">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Icon Type</label>
+                            <div class="radio-group">
+                                <label>
+                                    <input type="radio" name="iconType" value="emoji" checked>
+                                    Emoji
+                                </label>
+                                <label>
+                                    <input type="radio" name="iconType" value="image">
+                                    Image
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" id="emojiGroup">
+                            <label for="categoryEmoji">Emoji</label>
+                            <input type="text" id="categoryEmoji" name="categoryEmoji" placeholder="🥗">
+                            <small>Paste any emoji here</small>
+                        </div>
+                        
+                        <div class="form-group" id="imageGroup" style="display: none;">
+                            <label for="categoryImage">Image URL</label>
+                            <input type="text" id="categoryImage" name="categoryImage" placeholder="images/category.png">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Category</button>
+                            <button type="button" class="btn-secondary" id="cancelCategoryBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Categories List -->
+                <div class="data-table">
+                    <table id="categoriesTable">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Menu Items Tab -->
+            <section id="items-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Menu Items</h2>
+                    <button class="btn-primary" id="addItemBtn">+ Add Item</button>
+                </div>
+
+                <!-- Add/Edit Item Form -->
+                <div id="itemFormContainer" class="form-container" style="display: none;">
+                    <h3 id="itemFormTitle">Add New Item</h3>
+                    <form id="itemForm" class="admin-form">
+                        <input type="hidden" id="itemId" name="itemId">
+                        
+                        <div class="form-group">
+                            <label for="itemName">Item Name</label>
+                            <input type="text" id="itemName" name="itemName" required placeholder="e.g., Bruschetta">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemCategory">Category</label>
+                            <select id="itemCategory" name="itemCategory" required>
+                                <option value="">Select Category</option>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemPrice">Price</label>
+                            <input type="text" id="itemPrice" name="itemPrice" required placeholder="e.g., $8.99">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemDescription">Description</label>
+                            <textarea id="itemDescription" name="itemDescription" rows="3" required placeholder="Full description of the item"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemImage">Image URL</label>
+                            <input type="text" id="itemImage" name="itemImage" required placeholder="images/item.jpg">
+                            <small>Upload image to images/ folder and enter filename</small>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Item</button>
+                            <button type="button" class="btn-secondary" id="cancelItemBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Items List -->
+                <div class="data-table">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

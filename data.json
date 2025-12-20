@@ -1,0 +1,143 @@
+{
+  "restaurant": {
+    "name": "Delicious Bites",
+    "logo": "logo.png",
+    "welcomeMessage": "What would you like to order?"
+  },
+  "categories": [
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "description": "Start your meal right",
+      "iconType": "emoji",
+      "icon": "🥗"
+    },
+    {
+      "id": "mains",
+      "name": "Main Courses",
+      "description": "Our signature dishes",
+      "iconType": "emoji",
+      "icon": "🍽️"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "description": "Sweet endings",
+      "iconType": "emoji",
+      "icon": "🍰"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "description": "Refresh yourself",
+      "iconType": "emoji",
+      "icon": "🍹"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "Bruschetta",
+      "category": "appetizers",
+      "price": "$8.99",
+      "description": "Toasted bread topped with fresh tomatoes, garlic, basil, and extra virgin olive oil. A classic Italian appetizer.",
+      "image": "images/bruschetta.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Spring Rolls",
+      "category": "appetizers",
+      "price": "$7.99",
+      "description": "Crispy fried rolls filled with fresh vegetables and served with sweet chili sauce.",
+      "image": "images/spring-rolls.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Fried Calamari",
+      "category": "appetizers",
+      "price": "$12.99",
+      "description": "Tender calamari rings lightly breaded and fried to golden perfection, served with marinara sauce.",
+      "image": "images/calamari.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Grilled Ribeye Steak",
+      "category": "mains",
+      "price": "$28.99",
+      "description": "Premium 12oz ribeye steak grilled to your preference, served with roasted vegetables and mashed potatoes.",
+      "image": "images/steak.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Pasta Carbonara",
+      "category": "mains",
+      "price": "$16.99",
+      "description": "Creamy pasta with crispy bacon, parmesan cheese, and a perfectly cooked egg yolk.",
+      "image": "images/pasta.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Grilled Salmon",
+      "category": "mains",
+      "price": "$22.99",
+      "description": "Fresh Atlantic salmon fillet grilled and served with lemon butter sauce, asparagus, and rice pilaf.",
+      "image": "images/salmon.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Margherita Pizza",
+      "category": "mains",
+      "price": "$14.99",
+      "description": "Traditional pizza with San Marzano tomato sauce, fresh mozzarella, basil, and extra virgin olive oil.",
+      "image": "images/pizza.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Tiramisu",
+      "category": "desserts",
+      "price": "$8.99",
+      "description": "Classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cream, dusted with cocoa.",
+      "image": "images/tiramisu.jpg"
+    },
+    {
+      "id": 9,
+      "name": "New York Cheesecake",
+      "category": "desserts",
+      "price": "$7.99",
+      "description": "Rich and creamy cheesecake with a graham cracker crust, topped with fresh berry compote.",
+      "image": "images/cheesecake.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Chocolate Lava Cake",
+      "category": "desserts",
+      "price": "$9.99",
+      "description": "Warm chocolate cake with a molten chocolate center, served with vanilla ice cream.",
+      "image": "images/lava-cake.jpg"
+    },
+    {
+      "id": 11,
+      "name": "House Red Wine",
+      "category": "drinks",
+      "price": "$9.99",
+      "description": "Carefully selected red wine with rich flavors and smooth finish. Perfect pairing for your meal.",
+      "image": "images/wine.jpg"
+    },
+    {
+      "id": 12,
+      "name": "Fresh Mojito",
+      "category": "drinks",
+      "price": "$8.99",
+      "description": "Refreshing cocktail with white rum, fresh mint, lime juice, sugar, and sparkling water.",
+      "image": "images/mojito.jpg"
+    },
+    {
+      "id": 13,
+      "name": "Espresso",
+      "category": "drinks",
+      "price": "$3.99",
+      "description": "Strong and aromatic Italian espresso made from premium Arabica beans.",
+      "image": "images/coffee.jpg"
+    }
+  ]
+}

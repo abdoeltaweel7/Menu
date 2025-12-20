@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Menu</title>
     <link rel="stylesheet" href="styles.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 </head>
 <body>
     <!-- Header Section -->
@@ -13,6 +18,7 @@
             <img src="logo.png" alt="Restaurant Logo" class="logo">
             <h1>Delicious Bites</h1>
         </div>
+        <a href="admin.html" class="admin-link" title="Admin Panel">⚙️</a>
     </header>
 
     <!-- Categories Section (Main View) -->
@@ -150,6 +156,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script-simple.js"></script>
 </body>
 </html>

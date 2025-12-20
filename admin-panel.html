@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Restaurant Menu</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="logo.png" alt="Logo" class="logo">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="restaurant">
+                    <span class="icon">🏪</span>
+                    Restaurant Info
+                </a>
+                <a href="#" class="nav-item" data-section="categories">
+                    <span class="icon">📂</span>
+                    Categories
+                </a>
+                <a href="#" class="nav-item" data-section="products">
+                    <span class="icon">🍽️</span>
+                    Products
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <span class="icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1 id="sectionTitle">Restaurant Information</h1>
+                <div class="header-actions">
+                    <a href="index.html" target="_blank" class="preview-btn">
+                        <span>👁️</span> Preview Website
+                    </a>
+                </div>
+            </header>
+
+            <!-- Restaurant Info Section -->
+            <section id="restaurantSection" class="content-section active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Restaurant Details</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="restaurantForm">
+                            <div class="form-group">
+                                <label for="restaurantName">Restaurant Name</label>
+                                <input type="text" id="restaurantName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="restaurantLogo">Logo URL (or upload image)</label>
+                                <input type="text" id="restaurantLogo" placeholder="Enter image URL">
+                                <input type="file" id="logoUpload" accept="image/*" class="file-input">
+                                <div class="logo-preview">
+                                    <img id="logoPreview" src="" alt="Logo Preview">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categoriesSection" class="content-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Manage Categories</h2>
+                        <button id="addCategoryBtn" class="btn btn-primary">+ Add Category</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="categoriesList" class="items-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="productsSection" class="content-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Manage Products</h2>
+                        <button id="addProductBtn" class="btn btn-primary">+ Add Product</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-bar">
+                            <label>Filter by Category:</label>
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        <div id="productsList" class="items-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">Add Category</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <input type="hidden" id="categoryId">
+                    <div class="form-group">
+                        <label for="categoryName">Category Name</label>
+                        <input type="text" id="categoryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryKey">Category Key (lowercase, no spaces)</label>
+                        <input type="text" id="categoryKey" required placeholder="e.g., appetizers">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <input type="text" id="categoryDescription" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Icon Type</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="iconType" value="emoji" checked>
+                                Emoji
+                            </label>
+                            <label>
+                                <input type="radio" name="iconType" value="image">
+                                Image
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group" id="emojiGroup">
+                        <label for="categoryEmoji">Emoji</label>
+                        <input type="text" id="categoryEmoji" placeholder="🍕">
+                        <small>Copy and paste an emoji</small>
+                    </div>
+                    <div class="form-group" id="imageGroup" style="display: none;">
+                        <label for="categoryImage">Image URL</label>
+                        <input type="text" id="categoryImage" placeholder="Enter image URL">
+                        <input type="file" id="categoryImageUpload" accept="image/*" class="file-input">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Add Product</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Price</label>
+                        <input type="text" id="productPrice" required placeholder="9.99">
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Image URL</label>
+                        <input type="text" id="productImage" placeholder="Enter image URL">
+                        <input type="file" id="productImageUpload" accept="image/*" class="file-input">
+                        <div class="image-preview">
+                            <img id="productImagePreview" src="" alt="Product Preview">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-panel.js"></script>
+</body>
+</html>

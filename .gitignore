@@ -6,7 +6,7 @@ __pycache__/
 venv/
 *.pyc
 
-# Scripts
+# Scripts (optional - can keep for reference)
 generate_images.py
 create_logo.py
 generate-images.html
@@ -17,3 +17,7 @@ generate-images.html
 *.swp
 *.swo
 *~
+
+# OS
+.DS_Store
+Thumbs.db
